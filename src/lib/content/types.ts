@@ -24,6 +24,11 @@ export interface ProgramSummary {
   access: "open" | "qualified";
   /** For "qualified" programs: the programs whose qualifying teams move on to this one. */
   qualifiesFrom?: ProgramSlug[];
+  /**
+   * For "open" programs: the registration opening date, "YYYY-MM-DD" in Saudi time. The status
+   * badge reads "opens {date}" before it and "open" from that day on.
+   */
+  registration?: { opens: string };
   title: string;
   englishName: string;
   description: string;
@@ -92,6 +97,8 @@ export interface CityPlace {
   name: string;
   landmark: string;
   icon: LandmarkIcon;
+  /** The dates the program runs in this city, shown under its name. */
+  dates?: string;
 }
 
 export interface JourneyMilestone {
@@ -158,6 +165,8 @@ export interface SiteContent {
     subtitle: string;
     subtitleHighlights?: TextHighlight[];
     statusOpen: string;
+    /** Shown before registration opens; "{date}" becomes the opening date. */
+    statusSoon: string;
     statusQualified: string;
     hint: string;
     standalone: string;

@@ -52,8 +52,8 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
               <Image
                 src="/images/main/hero.png"
                 alt=""
-                width={1606}
-                height={2768}
+                width={955}
+                height={1647}
                 className="h-full w-full object-cover"
                 priority
                 unoptimized

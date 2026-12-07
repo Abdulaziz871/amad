@@ -141,6 +141,9 @@ function CityCard({ place, index, active }: { place: CityPlace; index: number; a
         >
           {place.name}
         </span>
+        {place.dates && (
+          <span className="mt-0.5 text-[0.65rem] font-semibold leading-tight text-copper sm:text-sm">{place.dates}</span>
+        )}
       </motion.div>
     </motion.li>
   );

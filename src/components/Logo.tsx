@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
+import { scrollToTop } from "./SmoothScroll";
 
 /**
  * Amad × Falak lockup.
@@ -16,8 +20,23 @@ export function Logo({
   dark?: boolean;
   adaptive?: boolean;
 }) {
+  const pathname = usePathname();
+  const home = `/${locale}`;
+
   return (
-    <Link href={`/${locale}`} className="flex items-center gap-3" aria-label="امد">
+    <Link
+      href={home}
+      className="flex items-center gap-3"
+      aria-label="امد"
+      onClick={(event) => {
+        // Already on the home page (possibly scrolled to a section): go back up to the hero.
+        if (pathname === home) {
+          event.preventDefault();
+          if (window.location.hash) window.history.replaceState(null, "", home);
+          scrollToTop();
+        }
+      }}
+    >
       {adaptive ? (
         <>
           <LogoMarks white className="flex items-center gap-3 dark:hidden" />

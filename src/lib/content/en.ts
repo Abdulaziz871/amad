@@ -29,7 +29,7 @@ export const en: SiteContent = {
     programsStripLabel: "Amad's three programs",
   },
   about: {
-    title: "About Amad",
+    title: "About the Amad Innovation & Entrepreneurship Ecosystem by Alinma",
     paragraphs: [
       "Amad is not a one-off competition. It is a year-long innovation and entrepreneurship ecosystem.",
       "Amad brings people with ideas, innovations and ambition together in one journey, opening up what an idea needs to grow beyond its first limits: from knowledge and expertise, to opportunities and partnerships, all the way to impact that can be seen and built upon.",
@@ -54,27 +54,27 @@ export const en: SiteContent = {
     cards: [
       {
         title: "One connected journey",
-        description: "Three linked programs covering the full journey, from protecting the idea to growing the venture.",
+        description: "Tracks that start from an idea looking for a team, a venture that needs a business model, or a patent looking for its way to market.",
       },
       {
         title: "Mentorship that drives growth",
-        description: "One-on-one mentorship from seasoned experts in product strategy and market expansion.",
+        description: "One-on-one mentoring sessions with practicing experts in product, market, regulatory and financial matters, focused on each venture's real challenges and turning them into clear action steps.",
       },
       {
         title: "Enabling partners",
-        description: "Alinma's banking depth and Falak's venture-building expertise, in one ecosystem.",
+        description: "The ecosystem brings together Alinma Bank's financial-sector expertise and Falak Holding's experience in building ventures.",
       },
       {
         title: "Pitching and networking with investors",
-        description: "Pitch your venture to a select group of investors, plus networking sessions to build lasting relationships.",
+        description: "Pitch platforms and networking events that put ventures in front of investors, interested organizations and decision-makers, building relationships that can turn into partnerships, investments or real market pilots.",
       },
       {
         title: "Coworking spaces",
-        description: "Access to coworking spaces and meeting rooms in Riyadh, and a community of founders and innovators like you.",
+        description: "The chance to work from the ecosystem partners' spaces and join a community of founders and innovators who share expertise and opportunities.",
       },
       {
         title: "Measured impact",
-        description: "Clear milestones, continuous follow-up, and a final showcase that celebrates outcomes in front of the sector.",
+        description: "Tracking each venture's progress with clear indicators, from team readiness to a closing showcase that celebrates results in front of the sector.",
       },
     ],
     statsTitle: "Our impact in numbers",
@@ -91,6 +91,7 @@ export const en: SiteContent = {
     pathwayNote: "Qualified Future Founders teams",
     subtitle: "Apply directly to Amad IP or Future Founders. Top Future Founders teams then qualify for the Venture Clinic.",
     statusOpen: "Applications open",
+    statusSoon: "Applications open {date}",
     statusQualified: "Qualified teams only",
     hint: "Tap any program to see its path",
     standalone: "Standalone track",
@@ -103,6 +104,7 @@ export const en: SiteContent = {
       access: "open",
       title: "Amad IP",
       englishName: "Amad IP",
+      registration: { opens: "2026-12-13" },
       description: "Amad IP helps researchers and innovators who hold intellectual property turn their innovations into applicable solutions for the fintech sector, by connecting them to real market challenges and charting a clear commercial path for each.",
       features: [
         "Awareness workshops on IP fundamentals",
@@ -116,6 +118,7 @@ export const en: SiteContent = {
       access: "open",
       title: "Future Founders",
       englishName: "Future Founders",
+      registration: { opens: "2026-12-13" },
       description: "Future Founders is an intensive, in-person fintech bootcamp held in three cities across the Kingdom. It targets university students and early-stage innovators, taking them on a hands-on journey from discovering the problem to pitching a complete idea to a judging panel. Join solo or as a team — whether you bring an idea or a skill to add to a team.",
       features: [
         "A hands-on journey from discovering the problem to developing and validating the idea",
@@ -301,7 +304,7 @@ export const en: SiteContent = {
           },
           {
             title: "Target audience",
-            description: "A university student or recent graduate looking to develop their skills and build a path in entrepreneurship.",
+            description: "University students and recent graduates, men and women, looking to develop their skills and build their path in entrepreneurship.",
           },
           {
             title: "An idea or problem worth solving",
@@ -458,19 +461,19 @@ export const en: SiteContent = {
     title: "Amad's journey",
     tagline: "One journey, an impact that endures.",
     milestones: [
-      { title: "Launch", timing: "October 4, 2026" },
+      { title: "Launch", timing: "December 13, 2026" },
       {
         title: "Future Founders across three cities",
-        timing: "November 2026",
+        timing: "Jan 17 – Feb 4, 2027",
         places: [
-          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh" },
-          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah" },
-          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern" },
+          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh", dates: "Jan 17 – 21" },
+          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah", dates: "Jan 24 – 28" },
+          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern", dates: "Jan 31 – Feb 4" },
         ],
       },
-      { title: "Venture Clinic", timing: "Dec 2026 – Apr 2027" },
-      { title: "Amad IP", timing: "Dec 2026 – Apr 2027" },
-      { title: "Final showcase day", timing: "May 2027" },
+      { title: "Venture Clinic", timing: "February 7, 2027" },
+      { title: "Amad IP", timing: "February 7, 2027" },
+      { title: "Closing ceremony", timing: "June 2027" },
     ],
   },
   gallery: {

@@ -9,6 +9,7 @@ import { programIcons } from "@/lib/program-icons";
 import type { Locale } from "@/i18n/config";
 import type { ProgramSlug, ProgramSummary, SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { formatDay, registrationState, useToday } from "@/lib/registration";
 
 const AUTOPLAY_MS = 4500;
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
@@ -35,6 +36,17 @@ export function ProgramsPathway({
   const [selected, setSelected] = useState<ProgramSlug>(programs[0].slug);
   const [autoplay, setAutoplay] = useState(true);
   const reduceMotion = useReducedMotion();
+  const today = useToday();
+
+  // Registration badge for an open program, from its dates; null until the client knows today's date.
+  const statusFor = (program: ProgramSummary): { label: string; live: boolean } | null => {
+    if (!today) return null;
+    const state = registrationState(program, today);
+    if (state === "open") return { label: labels.statusOpen, live: true };
+    if (state === "soon" && program.registration)
+      return { label: labels.statusSoon.replace("{date}", formatDay(program.registration.opens, locale)), live: false };
+    return null;
+  };
 
   useEffect(() => {
     if (!autoplay || reduceMotion) return;
@@ -67,7 +79,7 @@ export function ProgramsPathway({
               key={program.slug}
               program={program}
               image={images[program.slug]}
-              status={labels.statusOpen}
+              status={statusFor(program)}
               selected={selected === program.slug}
               dimmed={selected !== program.slug && !(clinicSelected && feeders.includes(program.slug))}
               onSelect={() => choose(program.slug)}
@@ -162,7 +174,7 @@ export function ProgramsPathway({
             <ProgramNode
               program={qualified}
               image={images[qualified.slug]}
-              status={labels.statusQualified}
+              status={{ label: labels.statusQualified, live: false }}
               selected={clinicSelected}
               dimmed={!routeOn}
               glowDelay={1}
@@ -194,6 +206,7 @@ export function ProgramsPathway({
               locale={locale}
               image={images[current.slug]}
               labels={labels}
+              status={current.access === "open" ? statusFor(current) : null}
             />
           </motion.div>
         </AnimatePresence>
@@ -245,7 +258,7 @@ function ProgramNode({
 }: {
   program: ProgramSummary;
   image?: string | null;
-  status: string;
+  status: { label: string; live: boolean } | null;
   selected: boolean;
   dimmed: boolean;
   wide?: boolean;
@@ -287,22 +300,24 @@ function ProgramNode({
       )}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 to-ink/10" aria-hidden />
 
+      {status && (
       <span
         className={cn(
           "absolute top-2.5 end-2.5 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.65rem] font-bold backdrop-blur-md sm:top-3 sm:end-3 sm:text-xs",
           open ? "bg-surface/90 text-fg" : "border border-white/25 bg-ink/50 text-white"
         )}
       >
-        {open ? (
+        {status.live ? (
           <span className="relative flex h-1.5 w-1.5" aria-hidden>
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </span>
-        ) : (
+        ) : !open ? (
           <Lock className="h-3 w-3" aria-hidden />
-        )}
-        {status}
+        ) : null}
+        {status.label}
       </span>
+      )}
 
       <span className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 backdrop-blur-md [&_svg]:h-4 [&_svg]:w-4">
         <Icon aria-hidden />
@@ -317,11 +332,13 @@ function ProgramDetail({
   locale,
   image,
   labels,
+  status,
 }: {
   program: ProgramSummary;
   locale: Locale;
   image?: string | null;
   labels: Labels;
+  status: { label: string; live: boolean } | null;
 }) {
   const open = program.access === "open";
 
@@ -332,15 +349,17 @@ function ProgramDetail({
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-transparent" aria-hidden />
       </div>
       <div className="-mt-10 flex flex-1 flex-col p-6 sm:p-7">
-        <span
-          className={cn(
-            "relative inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
-            open ? "bg-emerald-500/15 text-emerald-300" : "bg-copper/20 text-copper-light"
-          )}
-        >
-          {open ? <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> : <Lock className="h-3 w-3" aria-hidden />}
-          {open ? labels.statusOpen : labels.pathwayNote}
-        </span>
+        {(!open || status) && (
+          <span
+            className={cn(
+              "relative inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
+              status?.live ? "bg-emerald-500/15 text-emerald-300" : open ? "bg-white/10 text-white/80" : "bg-copper/20 text-copper-light"
+            )}
+          >
+            {status?.live ? <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> : !open ? <Lock className="h-3 w-3" aria-hidden /> : null}
+            {open ? status?.label : labels.pathwayNote}
+          </span>
+        )}
         <h3 className="relative mt-3 text-2xl font-bold leading-snug">{program.title}</h3>
         <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-white/75">{program.description}</p>
         <ul className="mt-4 space-y-1.5">

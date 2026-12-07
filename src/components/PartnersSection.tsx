@@ -61,7 +61,7 @@ export function PartnersSection({ content }: { content: SiteContent }) {
                     : [mark];
                 })}
               </div>
-              <p className="max-w-xl text-center text-sm leading-relaxed text-white/70 sm:text-base">
+              <p className="text-center text-sm leading-relaxed text-white/70 sm:text-base lg:whitespace-nowrap">
                 {content.partners.sponsorshipLine}
               </p>
             </div>
