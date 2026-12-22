@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getContent } from "@/lib/content";
-import { programHeroImage } from "@/lib/images";
 import { ProgramDetailView } from "@/components/ProgramDetailView";
 import { getAlfiaEmbedHtml } from "@/lib/alfia";
 
@@ -37,7 +36,6 @@ export default async function BootcampsProgramPage({
       locale={locale}
       content={content}
       detail={content.programDetails.bootcamps}
-      heroImage={programHeroImage("bootcamps")}
       alfiaEmbedHtml={alfiaEmbedHtml}
     />
   );

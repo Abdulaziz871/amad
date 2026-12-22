@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, CalendarClock, Check, Lock, MousePointerClick } from "lucide-react";
+import { ArrowLeft, Check, Lock, MousePointerClick } from "lucide-react";
 import { programIcons } from "@/lib/program-icons";
 import type { Locale } from "@/i18n/config";
 import type { ProgramSlug, ProgramSummary, SiteContent } from "@/lib/content";
@@ -23,7 +23,7 @@ type Status = { label: string; state: RegistrationState | "qualified" };
 
 const statusBadge: Record<Status["state"], string> = {
   open: "bg-emerald-600 text-white shadow-lg shadow-emerald-900/30",
-  soon: "bg-surface/90 text-fg",
+  soon: "border border-white/25 bg-ink/70 text-white",
   closed: "border border-white/25 bg-ink/70 text-white",
   qualified: "border border-white/25 bg-ink/50 text-white",
 };
@@ -36,7 +36,6 @@ function StatusIcon({ state }: { state: Status["state"] }) {
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
       </span>
     );
-  if (state === "soon") return <CalendarClock className="h-3 w-3" aria-hidden />;
   return <Lock className="h-3 w-3" aria-hidden />;
 }
 

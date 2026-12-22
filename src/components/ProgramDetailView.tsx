@@ -13,13 +13,9 @@ import { ProgramJourney } from "./ProgramJourney";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import type { BenefitIcon, ProgramDetail, SiteContent } from "@/lib/content";
+import { programAlifImage } from "@/lib/images";
 import { programIcons } from "@/lib/program-icons";
 
-const heroGradient: Record<string, string> = {
-  ink: "from-ink via-[#16325a] to-ink",
-  copper: "from-copper via-[#ffa38b] to-copper",
-  accent: "from-accent via-accent-dark to-ink",
-};
 const toneText: Record<string, string> = {
   ink: "text-fg",
   copper: "text-copper",
@@ -51,16 +47,16 @@ export function ProgramDetailView({
   locale,
   content,
   detail,
-  heroImage,
   alfiaEmbedHtml,
 }: {
   locale: Locale;
   content: SiteContent;
   detail: ProgramDetail;
-  heroImage?: string | null;
   alfiaEmbedHtml?: string | null;
 }) {
   const Icon = programIcons[detail.slug];
+  const heroImage = programAlifImage(detail.slug, "hero");
+  const audienceImage = programAlifImage(detail.slug, "audience");
   const tone = toneForSlug(detail.slug);
   const [audienceLabel, ...audienceRest] = detail.audience.split(":");
   const audienceText = audienceRest.join(":").trim();
@@ -117,25 +113,16 @@ export function ProgramDetailView({
 
           <Reveal delay={0.15} y={24} className="relative mx-auto hidden w-full max-w-lg lg:block">
             <Tilt>
-              <div
-                className={cn(
-                  "animate-float relative aspect-[4/5] w-full [clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] drop-shadow-2xl",
-                  !heroImage && cn("bg-linear-to-br", heroGradient[tone] ?? heroGradient.accent)
-                )}
-              >
-                {heroImage ? (
-                  <Image src={heroImage} alt="" fill unoptimized className="object-cover" />
-                ) : (
-                  <div
-                    className="h-full w-full opacity-70"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), transparent 35%), radial-gradient(circle at 75% 70%, rgba(198,110,78,0.5), transparent 40%)",
-                    }}
-                    aria-hidden
-                  />
-                )}
-              </div>
+              {heroImage && (
+                <Image
+                  src={heroImage}
+                  alt=""
+                  width={620}
+                  height={1087}
+                  unoptimized
+                  className="animate-float mx-auto h-[36rem] w-auto drop-shadow-2xl"
+                />
+              )}
             </Tilt>
           </Reveal>
         </div>
@@ -153,11 +140,23 @@ export function ProgramDetailView({
               className="pointer-events-none absolute bottom-4 start-4 h-9 w-9 -rotate-6 text-copper opacity-[0.25] sm:h-12 sm:w-12"
               aria-hidden
             />
-            <IconBadge icon={Icon} tone={tone} className={toneOnDark[tone]} />
-            <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-white/50">
-              {audienceLabel}
-            </p>
-            <p className="mt-3 text-xl font-semibold leading-relaxed sm:text-2xl">{audienceText}</p>
+            <div className="relative flex items-center justify-between gap-5 sm:gap-8">
+              <div className="min-w-0">
+                <IconBadge icon={Icon} tone={tone} className={toneOnDark[tone]} />
+                <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-white/70">{audienceLabel}</p>
+                <p className="mt-3 text-lg font-semibold leading-relaxed sm:text-2xl">{audienceText}</p>
+              </div>
+              {audienceImage && (
+                <Image
+                  src={audienceImage}
+                  alt=""
+                  width={580}
+                  height={1087}
+                  unoptimized
+                  className="h-52 w-auto shrink-0 sm:h-80"
+                />
+              )}
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="spotlight relative flex flex-col overflow-hidden rounded-3xl border border-fg/8 bg-cream p-8 sm:p-10">
@@ -269,7 +268,7 @@ export function ProgramDetailView({
       {detail.faq && detail.faq.length > 0 && <Faq title={content.faq.title} items={detail.faq} />}
 
       {detail.showApplicationForm !== false && (
-        <ProgramApplicationForm locale={locale} detail={detail} content={content} tone={tone} alfiaEmbedHtml={alfiaEmbedHtml} />
+        <ProgramApplicationForm locale={locale} detail={detail} content={content} tone={tone} alfiaEmbedHtml={alfiaEmbedHtml} gateImage={programAlifImage(detail.slug, "gate")} />
       )}
     </>
   );

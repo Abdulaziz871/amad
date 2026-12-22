@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getContent } from "@/lib/content";
-import { programHeroImage } from "@/lib/images";
 import { ProgramDetailView } from "@/components/ProgramDetailView";
 
 export function generateStaticParams() {
@@ -35,7 +34,6 @@ export default async function VentureClinicProgramPage({
       locale={locale}
       content={content}
       detail={content.programDetails["venture-clinic"]}
-      heroImage={programHeroImage("venture-clinic")}
     />
   );
 }

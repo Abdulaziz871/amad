@@ -17,7 +17,7 @@ export function splitDuration(totalSeconds: number) {
 const unitOrder = ["days", "hours", "minutes", "seconds"] as const;
 
 // The slanted frame of the Amad alif, as used around the hero photos.
-export const alifClip = "[clip-path:polygon(0_13%,100%_0,100%_87%,0_100%)]";
+export const alifClip = "[clip-path:polygon(0_14.6%,100%_0,100%_85.4%,0_100%)]";
 
 const tileTones = ["bg-copper", "bg-white/[0.12]", "bg-white/[0.12]", "bg-[#6f68c4]"];
 

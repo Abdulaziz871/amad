@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { ButtonLink } from "./Button";
 import { VideoButton } from "./VideoButton";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./ui/tilt";
-import { HeroAlif } from "./HeroAlif";
 import { HeroCountdown } from "./LaunchCountdown";
 import { HighlightText } from "./HighlightWord";
 import { TonedText } from "./TonedText";
@@ -50,7 +50,15 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
 
         <Reveal delay={0.15} y={24} className="relative mx-auto w-full max-w-xl">
           <Tilt>
-            <HeroAlif />
+            <Image
+              src="/images/main/hero-alif.webp"
+              alt=""
+              width={600}
+              height={1087}
+              className="animate-float mx-auto h-[26rem] w-auto drop-shadow-2xl sm:h-[32rem] lg:h-[38rem]"
+              priority
+              unoptimized
+            />
           </Tilt>
         </Reveal>
       </div>

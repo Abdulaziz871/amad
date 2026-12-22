@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpLeft, CalendarClock, Lock } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpLeft, Lock } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { CountdownTiles } from "./Countdown";
 import { Reveal } from "./Reveal";
@@ -16,26 +17,28 @@ export function RegistrationGate({
   content,
   program,
   state,
+  image,
 }: {
   locale: Locale;
   content: SiteContent;
   program: ProgramSummary;
   state: "soon" | "closed";
+  image?: string | null;
 }) {
   const now = useNow();
   const labels = content.registrationGate;
   const opens = program.registration?.opens;
   const soon = state === "soon" && opens;
-  const Icon = soon ? CalendarClock : Lock;
 
   return (
-    <Reveal className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl bg-ink px-5 py-12 text-center text-white sm:px-12 sm:py-14">
+    <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink px-5 py-12 text-center text-white sm:px-12 sm:py-14">
       <div className="section-glow section-glow--dark" aria-hidden />
       <PatternFan className="pointer-events-none absolute -end-4 -top-4 h-28 w-28 rotate-6 text-accent opacity-20 sm:h-40 sm:w-40" />
       <PatternCross className="pointer-events-none absolute -bottom-6 -start-6 h-28 w-28 text-copper opacity-20 sm:h-40 sm:w-40" />
-      <div className="relative flex flex-col items-center">
+      <div className="relative flex items-center justify-center gap-12">
+      <div className="flex min-w-0 flex-col items-center">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-copper-light">
-          <Icon className="h-7 w-7" aria-hidden />
+          <Lock className="h-7 w-7" aria-hidden />
         </span>
         <p className="mt-5 text-sm font-semibold text-white/75">{program.title}</p>
         <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">
@@ -63,6 +66,10 @@ export function RegistrationGate({
             {labels.explore}
           </ButtonLink>
         </div>
+      </div>
+      {image && (
+        <Image src={image} alt="" width={740} height={1087} unoptimized className="hidden h-[26rem] w-auto shrink-0 lg:block" />
+      )}
       </div>
     </Reveal>
   );

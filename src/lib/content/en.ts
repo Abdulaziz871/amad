@@ -122,7 +122,7 @@ export const en: SiteContent = {
       access: "open",
       title: "Amad IP",
       englishName: "Amad IP",
-      registration: { opens: "2026-12-25" },
+      registration: { opens: "2027-01-17", closes: "2027-01-31" },
       description: "Amad IP helps researchers and innovators who hold intellectual property turn their innovations into applicable solutions for the fintech sector, by connecting them to real market challenges and charting a clear commercial path for each.",
       features: [
         "Awareness workshops on IP fundamentals",
@@ -136,7 +136,7 @@ export const en: SiteContent = {
       access: "open",
       title: "Future Founders",
       englishName: "Future Founders",
-      registration: { opens: "2026-12-13" },
+      registration: { opens: "2027-01-03", closes: "2027-01-15" },
       description: "Future Founders is an intensive, in-person fintech bootcamp held in three cities across the Kingdom. It targets university students and early-stage innovators, taking them on a hands-on journey from discovering the problem to pitching a complete idea to a judging panel. Join solo or as a team — whether you bring an idea or a skill to add to a team.",
       features: [
         "A hands-on journey from discovering the problem to developing and validating the idea",
@@ -482,12 +482,12 @@ export const en: SiteContent = {
       { title: "Launch", timing: "January 3, 2027", description: "Amad's programs kick off and the journey begins." },
       {
         title: "Future Founders across three cities",
-        timing: "January 7 – 25, 2027",
+        timing: "February 7 – 25, 2027",
         description: "An intensive in-person bootcamp, five days in each city.",
         places: [
-          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh", dates: "Jan 7 – 11" },
-          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah", dates: "Jan 14 – 18" },
-          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern", dates: "Jan 21 – 25" },
+          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh", dates: "Feb 7 – 11" },
+          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah", dates: "Feb 14 – 18" },
+          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern", dates: "Feb 21 – 25" },
         ],
       },
       {

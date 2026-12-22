@@ -40,6 +40,7 @@ export function ProgramApplicationForm({
   content,
   tone = "accent",
   alfiaEmbedHtml,
+  gateImage,
 }: {
   locale: Locale;
   detail: ProgramDetail;
@@ -47,6 +48,8 @@ export function ProgramApplicationForm({
   tone?: IconTone;
   /** Alfia's own form page, hosted exactly as Alfia designed it. */
   alfiaEmbedHtml?: string | null;
+  /** Photo beside the message shown while registration is not open. */
+  gateImage?: string | null;
 }) {
   const [submitted, setSubmitted] = useState(false);
   const today = useToday();
@@ -78,7 +81,7 @@ export function ProgramApplicationForm({
           // The server doesn't know today's date, so hold the space until the browser does.
           <div className="min-h-[28rem]" aria-hidden />
         ) : program && (registration === "soon" || registration === "closed") ? (
-          <RegistrationGate locale={locale} content={content} program={program} state={registration} />
+          <RegistrationGate locale={locale} content={content} program={program} state={registration} image={gateImage} />
         ) : (
         <Reveal
           className={cn(

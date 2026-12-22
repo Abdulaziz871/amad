@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { CalendarDays, Lightbulb, MapPin, Rocket, Stethoscope, Trophy, type LucideIcon } from "lucide-react";
+import { CalendarDays, FileBadge, Lightbulb, MapPin, Rocket, Trophy, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { CityLandmarks } from "./CityLandmarks";
@@ -14,10 +14,13 @@ import type { SiteContent } from "@/lib/content";
 const AUTOPLAY_MS = 5000;
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
-const icons: LucideIcon[] = [Rocket, MapPin, Stethoscope, Lightbulb, Trophy];
-const fills = ["bg-accent-dark dark:bg-[#6f68c4]", "bg-copper", "bg-ink dark:bg-[#1d3a63]", "bg-accent-dark dark:bg-[#6f68c4]", "bg-copper"];
+const icons: LucideIcon[] = [Rocket, MapPin, Lightbulb, FileBadge, Trophy];
+const violet = "bg-[#6f68c4]";
+const fills = [violet, "bg-copper", "bg-ink dark:bg-[#24477a]", violet, "bg-copper"];
+// On the navy panel the navy stage switches to a lighter blue so its alif stays visible.
+const panelFills = [violet, "bg-copper", "bg-[#24477a]", violet, "bg-copper"];
 
-/** The journey as a row of alifs, each one taller than the last: every stage builds on the one before it. */
+/** The journey as a row of Alinma alifs, one per stage; choosing one opens its details in the panel below. */
 export function JourneySteps({ content }: { content: SiteContent }) {
   const milestones = content.journey.milestones;
   const [active, setActive] = useState(0);
@@ -27,6 +30,7 @@ export function JourneySteps({ content }: { content: SiteContent }) {
   const entered = useInView(ref, { amount: 0.2, once: true });
   const reduceMotion = useReducedMotion();
   const current = milestones[active];
+  const CurrentIcon = icons[active % icons.length];
 
   useEffect(() => {
     if (!autoplay || !visible || reduceMotion) return;
@@ -46,7 +50,7 @@ export function JourneySteps({ content }: { content: SiteContent }) {
         </Reveal>
 
         <div ref={ref} className="mx-auto mt-10 max-w-5xl">
-          <div className="grid grid-cols-5 items-end gap-2 sm:gap-5">
+          <div className="grid grid-cols-5 justify-items-center gap-2 sm:gap-5">
             {milestones.map((milestone, i) => {
               const Icon = icons[i % icons.length];
               const selected = i === active;
@@ -61,11 +65,10 @@ export function JourneySteps({ content }: { content: SiteContent }) {
                     setAutoplay(false);
                     setActive(i);
                   }}
-                  className="group flex h-60 flex-col justify-end rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4 focus-visible:ring-offset-cream sm:h-64"
+                  className="group w-full max-w-[7.5rem] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
                 >
                   <motion.span
-                    className={cn("relative block w-full origin-bottom overflow-hidden bg-fg/10 transition-transform duration-300 group-hover:-translate-y-1.5", alifClip)}
-                    style={{ height: `${48 + (i * 52) / Math.max(1, milestones.length - 1)}%` }}
+                    className={cn("relative block aspect-[470/1086] w-full origin-bottom overflow-hidden bg-fg/10 transition-transform duration-300 group-hover:-translate-y-1.5", alifClip)}
                     initial={false}
                     animate={{ scaleY: entered || reduceMotion ? 1 : 0 }}
                     transition={{ duration: 0.7, delay: i * 0.12, ease }}
@@ -102,29 +105,55 @@ export function JourneySteps({ content }: { content: SiteContent }) {
           </div>
 
           {/* The minimum height fits the tallest stage (the three cities), so switching stages doesn't move the page. */}
-          <div className="mt-6 flex min-h-[25rem] items-center rounded-3xl border border-fg/[0.08] bg-surface p-5 shadow-[0_24px_60px_-40px_rgba(12,35,65,0.4)] sm:mt-8 sm:min-h-[17rem] sm:p-8">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active}
-                className={cn("grid w-full items-center gap-6", current.places && "lg:grid-cols-[0.8fr_1.2fr] lg:gap-10")}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: reduceMotion ? 0 : 0.3, ease }}
-              >
-                <div className={cn("text-center", current.places && "lg:text-start")}>
-                  <h3 className="text-2xl font-extrabold leading-snug text-fg sm:text-3xl">{current.title}</h3>
-                  <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-copper/10 px-4 py-1.5 text-sm font-bold text-copper sm:text-base">
-                    <CalendarDays className="h-4 w-4" aria-hidden />
-                    {current.timing}
-                  </p>
-                  {current.description && (
-                    <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-brown sm:text-lg">{current.description}</p>
+          <div className="relative mt-8">
+            {/* Points at the chosen alif. */}
+            <motion.span
+              className="absolute -top-2 h-5 w-5 -translate-x-1/2 rotate-45 rounded-[4px] bg-ink rtl:translate-x-1/2 dark:bg-surface"
+              initial={false}
+              animate={{ insetInlineStart: `${((active + 0.5) / milestones.length) * 100}%` }}
+              transition={{ duration: reduceMotion ? 0 : 0.5, ease }}
+              aria-hidden
+            />
+            <div className="relative flex min-h-[27rem] items-center overflow-hidden rounded-3xl bg-ink p-5 text-white shadow-[0_30px_60px_-35px_rgba(12,35,65,0.7)] sm:min-h-[18rem] sm:p-8 lg:px-12 dark:bg-surface">
+              <div className="section-glow section-glow--dark" aria-hidden />
+              <PatternCross className="pointer-events-none absolute -bottom-10 -end-8 h-40 w-40 text-white opacity-[0.06] sm:h-56 sm:w-56" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={active}
+                  className={cn(
+                    "relative flex w-full flex-col items-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-start",
+                    current.places && "sm:flex-col sm:text-center lg:flex-row lg:gap-10 lg:text-start"
                   )}
-                </div>
-                {current.places && <CityLandmarks places={current.places} active />}
-              </motion.div>
-            </AnimatePresence>
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.3, ease }}
+                >
+                  <span
+                    className={cn(
+                      "aspect-[470/1086] w-20 shrink-0 items-center justify-center sm:w-24",
+                      current.places ? "hidden lg:flex" : "flex",
+                      alifClip,
+                      panelFills[active % panelFills.length]
+                    )}
+                    aria-hidden
+                  >
+                    <CurrentIcon className="h-10 w-10 sm:h-12 sm:w-12" strokeWidth={1.5} />
+                  </span>
+                  <div className={cn("min-w-0", current.places && "lg:w-64 lg:shrink-0")}>
+                    <h3 className="text-2xl font-extrabold leading-snug sm:text-3xl">{current.title}</h3>
+                    <p className="mt-3 inline-flex items-center gap-2 text-base font-bold text-copper-light sm:text-lg">
+                      <CalendarDays className="h-5 w-5" aria-hidden />
+                      {current.timing}
+                    </p>
+                    {current.description && (
+                      <p className="mt-3 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{current.description}</p>
+                    )}
+                  </div>
+                  {current.places && <CityLandmarks places={current.places} active />}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 

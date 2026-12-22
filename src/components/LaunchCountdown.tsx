@@ -10,18 +10,12 @@ import { PatternCross, PatternFan } from "./ui/brand-patterns";
 import { LAUNCH_AT, useNow } from "@/lib/registration";
 import type { SiteContent } from "@/lib/content";
 
-const SEEN_KEY = "amad-launch-intro-seen";
 const launchSeconds = Date.parse(LAUNCH_AT) / 1000;
 
-function alreadySeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
+// Lives as long as the loaded page: a refresh shows the intro again, moving between pages of the site doesn't.
+let dismissed = false;
 
-/** Full-screen countdown shown on entering the home page before launch, once per browsing session. */
+/** Full-screen countdown shown on entering the home page before launch, on every load or refresh. */
 export function LaunchIntro({ content }: { content: SiteContent }) {
   const now = useNow();
   if (now === null) return null;
@@ -29,16 +23,12 @@ export function LaunchIntro({ content }: { content: SiteContent }) {
 }
 
 function LaunchIntroScreen({ content, secondsLeft }: { content: SiteContent; secondsLeft: number }) {
-  const [open, setOpen] = useState(() => secondsLeft > 0 && !alreadySeen());
+  const [open, setOpen] = useState(() => secondsLeft > 0 && !dismissed);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const launched = secondsLeft <= 0;
 
   const close = () => {
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // Private mode: the intro simply shows again next time.
-    }
+    dismissed = true;
     setOpen(false);
   };
 

@@ -28,8 +28,9 @@ function findFile(base: string, dir: string, baseName: string, extensions: strin
   return null;
 }
 
-export function programHeroImage(slug: string): string | null {
-  return findFile("images", "programs", slug, photoExtensions);
+/** The alif-framed photos of a program: its page hero, the "who it's for" panel, and the panel shown while registration is closed. */
+export function programAlifImage(slug: string, place: "hero" | "audience" | "gate"): string | null {
+  return findFile("images", "programs/alif", `${slug}-${place}`, photoExtensions);
 }
 
 export function programCardImage(slug: string): string | null {
