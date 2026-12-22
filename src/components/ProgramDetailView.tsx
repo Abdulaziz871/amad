@@ -56,7 +56,6 @@ export function ProgramDetailView({
 }) {
   const Icon = programIcons[detail.slug];
   const heroImage = programAlifImage(detail.slug, "hero");
-  const audienceImage = programAlifImage(detail.slug, "audience");
   const tone = toneForSlug(detail.slug);
   const [audienceLabel, ...audienceRest] = detail.audience.split(":");
   const audienceText = audienceRest.join(":").trim();
@@ -130,7 +129,7 @@ export function ProgramDetailView({
 
       <section id="details" className="relative scroll-mt-24 py-12 sm:py-16">
         <div className="container-amad grid gap-6 lg:grid-cols-2 lg:items-stretch">
-          <Reveal className="relative flex flex-col justify-center overflow-hidden rounded-3xl bg-ink p-8 text-white sm:p-10">
+          <Reveal className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-ink p-8 text-center text-white sm:p-10">
             <div className="section-glow section-glow--dark" aria-hidden />
             <PatternFan
               className="pointer-events-none absolute end-5 top-5 h-20 w-20 text-white opacity-[0.08] sm:h-24 sm:w-24"
@@ -140,23 +139,11 @@ export function ProgramDetailView({
               className="pointer-events-none absolute bottom-4 start-4 h-9 w-9 -rotate-6 text-copper opacity-[0.25] sm:h-12 sm:w-12"
               aria-hidden
             />
-            <div className="relative flex items-center justify-between gap-5 sm:gap-8">
-              <div className="min-w-0">
-                <IconBadge icon={Icon} tone={tone} className={toneOnDark[tone]} />
-                <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-white/70">{audienceLabel}</p>
-                <p className="mt-3 text-lg font-semibold leading-relaxed sm:text-2xl">{audienceText}</p>
-              </div>
-              {audienceImage && (
-                <Image
-                  src={audienceImage}
-                  alt=""
-                  width={580}
-                  height={1087}
-                  unoptimized
-                  className="h-52 w-auto shrink-0 sm:h-80"
-                />
-              )}
-            </div>
+            <IconBadge icon={Icon} tone={tone} className={toneOnDark[tone]} />
+            <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-white/50">
+              {audienceLabel}
+            </p>
+            <p className="mt-3 text-xl font-semibold leading-relaxed sm:text-2xl">{audienceText}</p>
           </Reveal>
 
           <Reveal delay={0.1} className="spotlight relative flex flex-col overflow-hidden rounded-3xl border border-fg/8 bg-cream p-8 sm:p-10">
