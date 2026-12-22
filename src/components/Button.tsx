@@ -41,7 +41,7 @@ export function Button({
   className,
   children,
   ...props
-}: BaseProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+}: BaseProps & React.ComponentPropsWithRef<"button">) {
   return (
     <button className={clsx(base, variantStyles[variant], className)} {...props}>
       {children}

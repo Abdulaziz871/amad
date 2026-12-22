@@ -25,10 +25,11 @@ export interface ProgramSummary {
   /** For "qualified" programs: the programs whose qualifying teams move on to this one. */
   qualifiesFrom?: ProgramSlug[];
   /**
-   * For "open" programs: the registration opening date, "YYYY-MM-DD" in Saudi time. The status
-   * badge reads "opens {date}" before it and "open" from that day on.
+   * For "open" programs: the first and last registration days, "YYYY-MM-DD" in Saudi time. The status
+   * badge and the application form follow them: locked before `opens` and after `closes`, open in
+   * between. Without `closes`, registration stays open.
    */
-  registration?: { opens: string };
+  registration?: { opens: string; closes?: string };
   title: string;
   englishName: string;
   description: string;
@@ -104,6 +105,7 @@ export interface CityPlace {
 export interface JourneyMilestone {
   title: string;
   timing: string;
+  description?: string;
   /** Host cities shown as landmark cards on the step. */
   places?: CityPlace[];
 }
@@ -141,6 +143,25 @@ export interface SiteContent {
     closeVideo: string;
     programsStripLabel: string;
   };
+  /** Countdown to the official launch: the full-screen intro and the line in the hero. */
+  launch: {
+    title: string;
+    date: string;
+    subtitle: string;
+    enter: string;
+    heroLabel: string;
+    launched: string;
+  };
+  countdownUnits: { days: string; hours: string; minutes: string; seconds: string };
+  /** What replaces the application form while registration is not open; "{date}" becomes the opening date. */
+  registrationGate: {
+    soonTitle: string;
+    soonBody: string;
+    closedTitle: string;
+    closedBody: string;
+    notify: string;
+    explore: string;
+  };
   about: {
     title: string;
     /** First entry is the lead statement; the rest are body paragraphs. */
@@ -167,6 +188,8 @@ export interface SiteContent {
     statusOpen: string;
     /** Shown before registration opens; "{date}" becomes the opening date. */
     statusSoon: string;
+    /** Shown once registration has ended. */
+    statusClosed: string;
     statusQualified: string;
     hint: string;
     standalone: string;

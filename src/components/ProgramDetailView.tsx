@@ -269,7 +269,7 @@ export function ProgramDetailView({
       {detail.faq && detail.faq.length > 0 && <Faq title={content.faq.title} items={detail.faq} />}
 
       {detail.showApplicationForm !== false && (
-        <ProgramApplicationForm detail={detail} content={content} tone={tone} alfiaEmbedHtml={alfiaEmbedHtml} />
+        <ProgramApplicationForm locale={locale} detail={detail} content={content} tone={tone} alfiaEmbedHtml={alfiaEmbedHtml} />
       )}
     </>
   );

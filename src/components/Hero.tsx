@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { ButtonLink } from "./Button";
 import { VideoButton } from "./VideoButton";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./ui/tilt";
+import { HeroAlif } from "./HeroAlif";
+import { HeroCountdown } from "./LaunchCountdown";
 import { HighlightText } from "./HighlightWord";
 import { TonedText } from "./TonedText";
 import { PatternCross, PatternFan } from "./ui/brand-patterns";
@@ -23,6 +24,7 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
       />
       <div className="container-amad relative grid items-start gap-10 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-10">
         <Reveal y={20}>
+          <HeroCountdown content={content} />
           <h1 className="text-3xl font-extrabold leading-[1.2] text-fg sm:text-4xl lg:text-5xl">
             <HighlightText text={content.hero.title} highlight={content.hero.titleHighlight} />
           </h1>
@@ -48,17 +50,7 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
 
         <Reveal delay={0.15} y={24} className="relative mx-auto w-full max-w-xl">
           <Tilt>
-            <div className="animate-float aspect-[4/5] w-full [clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] drop-shadow-2xl">
-              <Image
-                src="/images/main/hero.png"
-                alt=""
-                width={955}
-                height={1647}
-                className="h-full w-full object-cover"
-                priority
-                unoptimized
-              />
-            </div>
+            <HeroAlif />
           </Tilt>
         </Reveal>
       </div>

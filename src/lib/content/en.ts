@@ -28,6 +28,23 @@ export const en: SiteContent = {
     closeVideo: "Close video",
     programsStripLabel: "Amad's three programs",
   },
+  launch: {
+    title: "Counting down to launch",
+    date: "January 3, 2027",
+    subtitle: "A new journey for ideas and innovations begins soon, and every second brings us closer.",
+    enter: "Browse the site",
+    heroLabel: "Launching in",
+    launched: "We're live!",
+  },
+  countdownUnits: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" },
+  registrationGate: {
+    soonTitle: "Applications open {date}",
+    soonBody: "Start shaping your idea now. The application form will appear here as soon as registration opens.",
+    closedTitle: "Applications are closed",
+    closedBody: "Thank you for your interest. Register your interest to be notified when registration next opens.",
+    notify: "Register your interest",
+    explore: "Explore the programs",
+  },
   about: {
     title: "About the Amad Innovation & Entrepreneurship Ecosystem by Alinma",
     paragraphs: [
@@ -92,6 +109,7 @@ export const en: SiteContent = {
     subtitle: "Apply directly to Amad IP or Future Founders. Top Future Founders teams then qualify for the Venture Clinic.",
     statusOpen: "Applications open",
     statusSoon: "Applications open {date}",
+    statusClosed: "Applications closed",
     statusQualified: "Qualified teams only",
     hint: "Tap any program to see its path",
     standalone: "Standalone track",
@@ -104,7 +122,7 @@ export const en: SiteContent = {
       access: "open",
       title: "Amad IP",
       englishName: "Amad IP",
-      registration: { opens: "2026-12-13" },
+      registration: { opens: "2026-12-25" },
       description: "Amad IP helps researchers and innovators who hold intellectual property turn their innovations into applicable solutions for the fintech sector, by connecting them to real market challenges and charting a clear commercial path for each.",
       features: [
         "Awareness workshops on IP fundamentals",
@@ -461,19 +479,28 @@ export const en: SiteContent = {
     title: "Amad's journey",
     tagline: "One journey, an impact that endures.",
     milestones: [
-      { title: "Launch", timing: "December 13, 2026" },
+      { title: "Launch", timing: "January 3, 2027", description: "Amad's programs kick off and the journey begins." },
       {
         title: "Future Founders across three cities",
-        timing: "Jan 17 – Feb 4, 2027",
+        timing: "January 7 – 25, 2027",
+        description: "An intensive in-person bootcamp, five days in each city.",
         places: [
-          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh", dates: "Jan 17 – 21" },
-          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah", dates: "Jan 24 – 28" },
-          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern", dates: "Jan 31 – Feb 4" },
+          { name: "Riyadh", landmark: "Kingdom Centre", icon: "riyadh", dates: "Jan 7 – 11" },
+          { name: "Jeddah", landmark: "King Fahd's Fountain", icon: "jeddah", dates: "Jan 14 – 18" },
+          { name: "Eastern Province", landmark: "Khobar Water Tower", icon: "eastern", dates: "Jan 21 – 25" },
         ],
       },
-      { title: "Venture Clinic", timing: "February 7, 2027" },
-      { title: "Amad IP", timing: "February 7, 2027" },
-      { title: "Closing ceremony", timing: "June 2027" },
+      {
+        title: "Venture Clinic",
+        timing: "March 21, 2027",
+        description: "Diagnosis and specialist mentorship for qualifying Future Founders teams, through to the closing showcase.",
+      },
+      {
+        title: "Amad IP",
+        timing: "March 21, 2027",
+        description: "Turning innovations into applicable solutions for the fintech sector.",
+      },
+      { title: "Closing ceremony", timing: "Mid-August 2027", description: "Teams present their results to the sector and investors." },
     ],
   },
   gallery: {

@@ -8,7 +8,10 @@ import { PatternFan } from "./ui/brand-patterns";
 import { cn } from "@/lib/utils";
 import type { ProgramDetail, SiteContent } from "@/lib/content";
 import type { IconTone } from "./IconBadge";
+import type { Locale } from "@/i18n/config";
+import { registrationState, useToday } from "@/lib/registration";
 import { AlfiaEmbed } from "./AlfiaEmbed";
+import { RegistrationGate } from "./RegistrationGate";
 
 const fieldFocus: Record<string, string> = {
   ink: "focus:border-fg",
@@ -32,11 +35,13 @@ const toneButton: Record<string, string> = {
 };
 
 export function ProgramApplicationForm({
+  locale,
   detail,
   content,
   tone = "accent",
   alfiaEmbedHtml,
 }: {
+  locale: Locale;
   detail: ProgramDetail;
   content: SiteContent;
   tone?: IconTone;
@@ -44,6 +49,9 @@ export function ProgramApplicationForm({
   alfiaEmbedHtml?: string | null;
 }) {
   const [submitted, setSubmitted] = useState(false);
+  const today = useToday();
+  const program = content.programs.find((item) => item.slug === detail.slug);
+  const registration = today && program ? registrationState(program, today) : null;
   const labels = content.applicationForm;
   const fieldClass = cn(
     "rounded-xl border border-fg/15 bg-cream px-4 py-3 text-sm text-fg outline-none transition-colors",
@@ -66,6 +74,12 @@ export function ProgramApplicationForm({
         aria-hidden
       />
       <div className="container-amad relative">
+        {!today ? (
+          // The server doesn't know today's date, so hold the space until the browser does.
+          <div className="min-h-[28rem]" aria-hidden />
+        ) : program && (registration === "soon" || registration === "closed") ? (
+          <RegistrationGate locale={locale} content={content} program={program} state={registration} />
+        ) : (
         <Reveal
           className={cn(
             "relative mx-auto max-w-3xl",
@@ -202,6 +216,7 @@ export function ProgramApplicationForm({
             </form>
           )}
         </Reveal>
+        )}
       </div>
     </section>
   );

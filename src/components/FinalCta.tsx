@@ -2,10 +2,8 @@ import Image from "next/image";
 import { ArrowUpLeft } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { PatternCross, PatternFan } from "./ui/brand-patterns";
+import { INTEREST_FORM_URL } from "@/lib/links";
 import type { SiteContent } from "@/lib/content";
-
-// Registering interest happens on the Amad team's Google Form, opened in a new tab.
-const INTEREST_FORM_URL = "https://forms.gle/BYQK8FEHqBpXjDGU6";
 
 export function FinalCta({ content, backgroundImage }: { content: SiteContent; backgroundImage?: string | null }) {
   return (

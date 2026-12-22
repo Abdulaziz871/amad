@@ -2,6 +2,7 @@ import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getContent } from "@/lib/content";
 import { galleryImages, ctaImage, clientLogos } from "@/lib/images";
 import { Hero } from "@/components/Hero";
+import { LaunchIntro } from "@/components/LaunchCountdown";
 import { AboutSection } from "@/components/AboutSection";
 import { GoalsSection } from "@/components/GoalsSection";
 import { WhyAmad } from "@/components/WhyAmad";
@@ -29,6 +30,7 @@ export default async function HomePage({
 
   return (
     <>
+      <LaunchIntro content={content} />
       <Hero locale={locale} content={content} />
       <AboutSection content={content} />
       <GoalsSection content={content} />

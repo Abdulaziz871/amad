@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, Check, Lock, MousePointerClick } from "lucide-react";
+import { ArrowLeft, CalendarClock, Check, Lock, MousePointerClick } from "lucide-react";
 import { programIcons } from "@/lib/program-icons";
 import type { Locale } from "@/i18n/config";
 import type { ProgramSlug, ProgramSummary, SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { formatDay, registrationState, useToday } from "@/lib/registration";
+import { formatDay, registrationState, useToday, type RegistrationState } from "@/lib/registration";
 
 const AUTOPLAY_MS = 4500;
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
@@ -19,6 +19,26 @@ const funnelPaths = ["M100 0 C100 60 200 40 200 100", "M300 0 C300 60 200 40 200
 const columnCentres = ["start-1/4", "start-3/4"];
 
 type Labels = SiteContent["programsOverview"];
+type Status = { label: string; state: RegistrationState | "qualified" };
+
+const statusBadge: Record<Status["state"], string> = {
+  open: "bg-emerald-600 text-white shadow-lg shadow-emerald-900/30",
+  soon: "bg-surface/90 text-fg",
+  closed: "border border-white/25 bg-ink/70 text-white",
+  qualified: "border border-white/25 bg-ink/50 text-white",
+};
+
+function StatusIcon({ state }: { state: Status["state"] }) {
+  if (state === "open")
+    return (
+      <span className="relative flex h-1.5 w-1.5" aria-hidden>
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70 motion-reduce:hidden" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+      </span>
+    );
+  if (state === "soon") return <CalendarClock className="h-3 w-3" aria-hidden />;
+  return <Lock className="h-3 w-3" aria-hidden />;
+}
 
 export function ProgramsPathway({
   locale,
@@ -39,12 +59,13 @@ export function ProgramsPathway({
   const today = useToday();
 
   // Registration badge for an open program, from its dates; null until the client knows today's date.
-  const statusFor = (program: ProgramSummary): { label: string; live: boolean } | null => {
+  const statusFor = (program: ProgramSummary): Status | null => {
     if (!today) return null;
     const state = registrationState(program, today);
-    if (state === "open") return { label: labels.statusOpen, live: true };
+    if (state === "open") return { label: labels.statusOpen, state };
+    if (state === "closed") return { label: labels.statusClosed, state };
     if (state === "soon" && program.registration)
-      return { label: labels.statusSoon.replace("{date}", formatDay(program.registration.opens, locale)), live: false };
+      return { label: labels.statusSoon.replace("{date}", formatDay(program.registration.opens, locale)), state };
     return null;
   };
 
@@ -174,7 +195,7 @@ export function ProgramsPathway({
             <ProgramNode
               program={qualified}
               image={images[qualified.slug]}
-              status={{ label: labels.statusQualified, live: false }}
+              status={{ label: labels.statusQualified, state: "qualified" }}
               selected={clinicSelected}
               dimmed={!routeOn}
               glowDelay={1}
@@ -258,7 +279,7 @@ function ProgramNode({
 }: {
   program: ProgramSummary;
   image?: string | null;
-  status: { label: string; live: boolean } | null;
+  status: Status | null;
   selected: boolean;
   dimmed: boolean;
   wide?: boolean;
@@ -266,7 +287,6 @@ function ProgramNode({
   onSelect: () => void;
 }) {
   const Icon = programIcons[program.slug];
-  const open = program.access === "open";
 
   return (
     <motion.button
@@ -304,17 +324,10 @@ function ProgramNode({
       <span
         className={cn(
           "absolute top-2.5 end-2.5 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.65rem] font-bold backdrop-blur-md sm:top-3 sm:end-3 sm:text-xs",
-          open ? "bg-surface/90 text-fg" : "border border-white/25 bg-ink/50 text-white"
+          statusBadge[status.state]
         )}
       >
-        {status.live ? (
-          <span className="relative flex h-1.5 w-1.5" aria-hidden>
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          </span>
-        ) : !open ? (
-          <Lock className="h-3 w-3" aria-hidden />
-        ) : null}
+        <StatusIcon state={status.state} />
         {status.label}
       </span>
       )}
@@ -338,7 +351,7 @@ function ProgramDetail({
   locale: Locale;
   image?: string | null;
   labels: Labels;
-  status: { label: string; live: boolean } | null;
+  status: Status | null;
 }) {
   const open = program.access === "open";
 
@@ -353,10 +366,10 @@ function ProgramDetail({
           <span
             className={cn(
               "relative inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
-              status?.live ? "bg-emerald-500/15 text-emerald-300" : open ? "bg-white/10 text-white/80" : "bg-copper/20 text-copper-light"
+              status?.state === "open" ? "bg-emerald-600 text-white" : open ? "bg-white/10 text-white/80" : "bg-copper/20 text-copper-light"
             )}
           >
-            {status?.live ? <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> : !open ? <Lock className="h-3 w-3" aria-hidden /> : null}
+            <StatusIcon state={status?.state ?? "qualified"} />
             {open ? status?.label : labels.pathwayNote}
           </span>
         )}
@@ -378,7 +391,7 @@ function ProgramDetail({
               open ? "bg-copper text-white" : "bg-surface text-fg"
             )}
           >
-            {open ? program.cta : labels.learnMore}
+            {status?.state === "open" ? program.cta : labels.learnMore}
             <ArrowLeft className="h-4 w-4 ltr:rotate-180" aria-hidden />
           </Link>
         </div>
