@@ -53,8 +53,8 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
             <Image
               src="/images/main/hero-alif.webp"
               alt=""
-              width={600}
-              height={1087}
+              width={609}
+              height={1092}
               className="animate-float mx-auto h-[26rem] w-auto drop-shadow-2xl sm:h-[32rem] lg:h-[38rem]"
               priority
               unoptimized
